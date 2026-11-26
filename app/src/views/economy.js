@@ -10,12 +10,12 @@ export function renderView(container) {
   const yearsOpts = MACRO_ANNUAL.map((r) => `<option value="${r.year}">${r.year} (CPI ${r.cpiIndex.toFixed(1)})</option>`).join('');
 
   container.innerHTML = `
-    <div class="section-intro">
-      <div>
+    <div class="slim-strip">
+      <div class="slim-strip-left">
         <h1>Economy, Prices &amp; Purchasing Power</h1>
-        <p>National accounts, HICP consumer price index series, sectoral output, and offline dataset export.</p>
+        <span class="slim-strip-meta">ESA 2010 National Accounts · HICP (2015=100) · 2016–2025 Cited Series</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button id="btn-export-csv" class="btn btn-primary" type="button">Download CSV</button>
         <button id="btn-export-json" class="btn" type="button">Download JSON</button>
       </div>
@@ -26,9 +26,9 @@ export function renderView(container) {
         <div class="panel-head">
           <div>
             <h2 id="calc-title" class="panel-title">CPI Purchasing-Power Calculator</h2>
-            <p class="panel-sub">Convert Euro values across years using Estonia's official HICP index (2015 = 100)</p>
+            <p class="panel-sub">Convert Euro values using Estonia's official HICP index (2015 = 100)</p>
           </div>
-          <span class="badge badge-amber">Interactive Tool</span>
+          <span class="badge badge-amber">Live Tool</span>
         </div>
         <div class="calc-form">
           <div class="field">
@@ -45,14 +45,14 @@ export function renderView(container) {
           </div>
         </div>
         <div id="calc-output" class="calc-result"></div>
-        <p class="cite-line">Source: Statistics Estonia / Eurostat Harmonised Index of Consumer Prices (2016–2025).</p>
+        <p class="cite-line">Source: Statistics Estonia / Eurostat HICP (2016–2025).</p>
       </section>
 
       <section class="panel" aria-labelledby="sector-title">
         <div class="panel-head">
           <div>
             <h2 id="sector-title" class="panel-title">Gross Value Added by Sector (2024)</h2>
-            <p class="panel-sub">Share of total national GVA (%) &amp; annual real growth indicator</p>
+            <p class="panel-sub">Share of national GVA (%) &amp; annual real growth</p>
           </div>
           <span class="badge badge-spruce">ESA 2010</span>
         </div>
@@ -65,7 +65,7 @@ export function renderView(container) {
       <div class="panel-head">
         <div>
           <h2 id="macro-table-title" class="panel-title">Macroeconomic Time Series (2016–2025)</h2>
-          <p class="panel-sub">Click any column header to sort. All values in tabular numerals with institutional citation.</p>
+          <p class="panel-sub">Click any column header to sort · Tabular figures with institutional source</p>
         </div>
       </div>
       <div class="table-wrap">

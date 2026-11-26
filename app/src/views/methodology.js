@@ -1,9 +1,9 @@
 export function renderView(container) {
   container.innerHTML = `
-    <div class="section-intro">
-      <div>
+    <div class="slim-strip">
+      <div class="slim-strip-left">
         <h1>Methodology, Standards &amp; Data Governance</h1>
-        <p>Harmonised European statistical frameworks, seasonal adjustment rules, and primary data custodians.</p>
+        <span class="slim-strip-meta">European Statistics Code of Practice · ESA 2010 · HICP · ILO Labour Standards</span>
       </div>
     </div>
 
@@ -11,7 +11,7 @@ export function renderView(container) {
       <section class="panel">
         <h2 class="panel-title">European Statistics Code of Practice</h2>
         <p class="panel-sub">Institutional independence, confidentiality, and methodological soundness</p>
-        <ul style="padding-left:18px;font-size:0.88rem;line-height:1.6;">
+        <ul style="padding-left:18px;font-size:0.86rem;line-height:1.6;">
           <li><strong>National Accounts (ESA 2010):</strong> Chain-linked GDP volumes referenced to 2015 prices; quarterly figures seasonally and calendar-adjusted via X-13ARIMA-SEATS.</li>
           <li><strong>Consumer Prices (HICP / CPI):</strong> Laspeyres-type index (2015 = 100) updated annually with household final monetary consumption expenditure weights under COICOP classification.</li>
           <li><strong>Labour Force &amp; Wages:</strong> Unemployment measured per International Labour Organization (ILO) 15–74 criteria; average gross wages cover full-time equivalent employees from Tax and Customs Board declarations.</li>

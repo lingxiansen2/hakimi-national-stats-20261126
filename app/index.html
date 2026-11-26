@@ -10,7 +10,7 @@
 <header id="site-header" class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#overview" aria-label="Nordic Ledger Home">
-      <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 34 34" aria-hidden="true">
         <rect x="1.5" y="1.5" width="31" height="31" rx="6" fill="#13222F" stroke="#146B5C" stroke-width="1.5"/>
         <rect x="7" y="18" width="4" height="9" rx="1" fill="#E5F2EF"/>
         <rect x="13" y="13" width="4" height="14" rx="1" fill="#146B5C"/>
@@ -23,8 +23,12 @@
         <span class="brand-sub">Republic of Estonia · National Statistical Almanac</span>
       </div>
     </a>
-    <div class="header-meta">
-      <span class="edition-pill">2025 Release · Cited Official Series</span>
+    <div class="header-controls">
+      <div class="header-search-wrap">
+        <input id="global-search" class="header-search" type="search" placeholder="Search indicators, counties, releases…" aria-label="Search indicators, counties, and releases" autocomplete="off">
+        <div id="global-search-results" class="search-dropdown" hidden></div>
+      </div>
+      <span class="edition-pill">2025 Release</span>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     </div>
   </div>
@@ -32,8 +36,8 @@
     <div class="container nav-inner">
       <a href="#overview" data-route="overview">Overview</a>
       <a href="#economy" data-route="economy">Economy &amp; CPI</a>
+      <a href="#regions" data-route="regions">County Map</a>
       <a href="#demographics" data-route="demographics">Demographics</a>
-      <a href="#regions" data-route="regions">15 Counties</a>
       <a href="#releases" data-route="releases">Release Calendar</a>
       <a href="#methodology" data-route="methodology">Methodology</a>
     </div>

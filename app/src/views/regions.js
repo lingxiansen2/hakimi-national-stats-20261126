@@ -1,32 +1,14 @@
-import { COUNTIES } from '../data/datasets.js';
+import { AGE_PYRAMID, COUNTIES } from '../data/datasets.js';
+import { renderEstoniaChoropleth } from '../charts/estoniaMap.js';
+import { renderPopulationPyramid } from '../charts/svgCharts.js';
 import { exportRowsAsCsv } from '../tools/exportCsv.js';
 
-const ATLAS_ORDER = [
-  'hiiu', 'laane', 'harju', 'laane-viru', 'ida-viru',
-  'saare', 'rapla', 'jarva', 'jogeva', 'tartu',
-  'parnu', 'viljandi', 'valga', 'polva', 'voru',
-];
-
 const METRICS = {
-  wageEur: { label: 'Median Gross Wage', fmt: (c) => `€${c.wageEur.toLocaleString('en-US')}`, min: 1500, max: 2350, tone: 'spruce' },
-  population: { label: 'Resident Population', fmt: (c) => c.population.toLocaleString('en-US'), min: 8000, max: 650000, tone: 'spruce' },
-  unempPct: { label: 'Unemployment Rate', fmt: (c) => `${c.unempPct.toFixed(1)}%`, min: 5.0, max: 11.5, tone: 'amber' },
-  gdpIndex: { label: 'GDP/Capita (EE=100)', fmt: (c) => `${c.gdpIndex}`, min: 50, max: 145, tone: 'spruce' },
+  wageEur: { label: 'Median Gross Wage', fmt: (c) => `€${c.wageEur.toLocaleString('en-US')}`, shortFmt: (c) => `€${c.wageEur}`, tone: 'spruce' },
+  population: { label: 'Population (2025)', fmt: (c) => c.population.toLocaleString('en-US'), shortFmt: (c) => `${Math.round(c.population / 1000)}k`, tone: 'spruce' },
+  unempPct: { label: 'Unemployment %', fmt: (c) => `${c.unempPct.toFixed(1)}%`, shortFmt: (c) => `${c.unempPct.toFixed(1)}%`, tone: 'amber' },
+  gdpIndex: { label: 'GDP Index (EE=100)', fmt: (c) => `${c.gdpIndex}`, shortFmt: (c) => `${c.gdpIndex}`, tone: 'spruce' },
 };
-
-function tileStyle(county, metricKey) {
-  const cfg = METRICS[metricKey];
-  const val = county[metricKey];
-  const ratio = Math.max(0, Math.min(1, (val - cfg.min) / (cfg.max - cfg.min)));
-  if (cfg.tone === 'amber') {
-    const alpha = (0.12 + ratio * 0.62).toFixed(2);
-    const dark = ratio > 0.55;
-    return `background:rgba(201, 122, 22, ${alpha});color:${dark ? '#13222F' : '#13222F'};`;
-  }
-  const alpha = (0.10 + ratio * 0.72).toFixed(2);
-  const dark = ratio > 0.58;
-  return `background:rgba(20, 107, 92, ${alpha});color:${dark ? '#FFFFFF' : '#13222F'};`;
-}
 
 export function renderView(container, routeCtx) {
   let activeMetric = 'wageEur';
@@ -35,12 +17,12 @@ export function renderView(container, routeCtx) {
   let sortDir = -1;
 
   container.innerHTML = `
-    <div class="section-intro">
-      <div>
-        <h1>Estonia 15 Counties (Maakonnad) Atlas</h1>
-        <p>Interactive regional tile grid and county scorecard reconciling all 1,373,101 residents.</p>
+    <div class="slim-strip">
+      <div class="slim-strip-left">
+        <h1>Estonia 15 Counties &amp; Demographics</h1>
+        <span class="slim-strip-meta">1,373,101 residents (2025)</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         <div class="seg-group" role="group" aria-label="Choropleth metric">
           <button class="seg-btn is-active" data-metric="wageEur" type="button">Wage (€)</button>
           <button class="seg-btn" data-metric="population" type="button">Population</button>
@@ -51,29 +33,42 @@ export function renderView(container, routeCtx) {
       </div>
     </div>
 
-    <div class="grid-main">
-      <section class="panel" aria-labelledby="atlas-title">
+    <div class="grid-map">
+      <section class="panel" aria-labelledby="map-title">
         <div class="panel-head">
           <div>
-            <h2 id="atlas-title" class="panel-title">Interactive County Tile Map — <span id="atlas-metric-name">Median Gross Wage</span></h2>
-            <p class="panel-sub">Click any county tile (arranged West-to-East, North-to-South) to inspect its scorecard</p>
+            <h2 id="map-title" class="panel-title">Estonia Choropleth Map — <span id="map-metric-name">Median Gross Wage</span></h2>
+            <p class="panel-sub">Click any county polygon to inspect its economic &amp; labour scorecard</p>
           </div>
           <span class="badge badge-spruce">15 Counties</span>
         </div>
-        <div id="atlas-grid" class="atlas-grid"></div>
-        <p class="cite-line">Source: Statistics Estonia Regional Accounts, Wage Survey &amp; Population Register, 2025.</p>
+        <div id="estonia-map-box" class="chart-wrap"></div>
+        <div id="county-mini-scorecard"></div>
       </section>
 
-      <aside class="panel" aria-labelledby="scorecard-title">
-        <div id="county-scorecard"></div>
-      </aside>
+      <section class="panel" aria-labelledby="pyramid-panel-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="pyramid-panel-title" class="panel-title">Population Pyramid (1 Jan 2025)</h2>
+            <p class="panel-sub">1,373,101 residents · Median age 42.4 yrs · Old-age dep. 32.6%</p>
+          </div>
+          <a class="badge badge-amber" href="#demographics">Full Cohorts →</a>
+        </div>
+        <div id="regions-pyramid-box" class="chart-wrap"></div>
+        <div class="mini-scorecard" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="mini-stat"><div class="mini-stat-k">Life Expectancy</div><div class="mini-stat-v tnum">79.0 yrs</div></div>
+          <div class="mini-stat"><div class="mini-stat-k">Net Migration</div><div class="mini-stat-v tnum">+4,474</div></div>
+          <div class="mini-stat"><div class="mini-stat-k">Fertility (TFR)</div><div class="mini-stat-v tnum">1.31</div></div>
+        </div>
+        <p class="cite-line">Source: Statistics Estonia Population Register &amp; Demographic Yearbook, 2025.</p>
+      </section>
     </div>
 
     <section class="panel" aria-labelledby="counties-table-title">
       <div class="panel-head">
         <div>
           <h2 id="counties-table-title" class="panel-title">Regional Comparison Table (All 15 Counties)</h2>
-          <p class="panel-sub">Click any row to focus county or any column header to sort</p>
+          <p class="panel-sub">Click any row to highlight on map or column header to sort</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -96,68 +91,34 @@ export function renderView(container, routeCtx) {
     </section>
   `;
 
-  const atlasEl = container.querySelector('#atlas-grid');
-  const scorecardEl = container.querySelector('#county-scorecard');
-  const metricNameEl = container.querySelector('#atlas-metric-name');
+  const mapBox = container.querySelector('#estonia-map-box');
+  const metricNameEl = container.querySelector('#map-metric-name');
+  const scorecardEl = container.querySelector('#county-mini-scorecard');
   const tbodyEl = container.querySelector('#counties-tbody');
 
-  function renderAtlas() {
+  container.querySelector('#regions-pyramid-box').innerHTML = renderPopulationPyramid(AGE_PYRAMID, { compact: true });
+
+  function renderMap() {
     const cfg = METRICS[activeMetric];
     metricNameEl.textContent = cfg.label;
-    atlasEl.innerHTML = ATLAS_ORDER.map((id) => {
-      const c = COUNTIES.find((x) => x.id === id);
-      const selected = c.id === selectedId ? 'is-selected' : '';
-      return `
-        <button class="county-tile ${selected}" data-county="${c.id}" type="button" style="${tileStyle(c, activeMetric)}">
-          <div>
-            <div class="county-code">${c.code} · ${c.seat}</div>
-            <div class="county-name">${c.name}</div>
-          </div>
-          <div class="county-metric tnum">${cfg.fmt(c)}</div>
-        </button>`;
-    }).join('');
+    mapBox.innerHTML = renderEstoniaChoropleth(COUNTIES, cfg, activeMetric, selectedId);
   }
 
   function renderScorecard() {
     const c = COUNTIES.find((x) => x.id === selectedId) || COUNTIES[0];
     const sharePct = ((c.population / 1373101) * 100).toFixed(1);
-    const density = (c.population / c.areaKm2).toFixed(1);
     scorecardEl.innerHTML = `
-      <div class="panel-head">
-        <div>
-          <h2 id="scorecard-title" class="panel-title">${c.name} County (${c.code})</h2>
-          <p class="panel-sub">Administrative seat: <strong>${c.seat}</strong></p>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;">
+        <strong id="scorecard-title" style="font-family:var(--serif);font-size:0.98rem;">${c.name} County (${c.code}) · Seat: ${c.seat}</strong>
         <span class="badge badge-amber">${sharePct}% of Estonia</span>
       </div>
-      <dl class="scorecard-dl">
-        <div class="scorecard-item">
-          <dt>Population (2025)</dt>
-          <dd class="tnum">${c.population.toLocaleString('en-US')}</dd>
-        </div>
-        <div class="scorecard-item">
-          <dt>Median Gross Wage</dt>
-          <dd class="tnum">€${c.wageEur.toLocaleString('en-US')}</dd>
-        </div>
-        <div class="scorecard-item">
-          <dt>ILO Unemployment</dt>
-          <dd class="tnum">${c.unempPct.toFixed(1)}%</dd>
-        </div>
-        <div class="scorecard-item">
-          <dt>GDP/Capita (EE=100)</dt>
-          <dd class="tnum">${c.gdpIndex}</dd>
-        </div>
-        <div class="scorecard-item">
-          <dt>Land Area</dt>
-          <dd class="tnum">${c.areaKm2.toLocaleString('en-US')} km²</dd>
-        </div>
-        <div class="scorecard-item">
-          <dt>Density</dt>
-          <dd class="tnum">${density} / km²</dd>
-        </div>
-      </dl>
-      <div style="font-size:0.84rem;margin-top:6px;"><strong>Primary Industries:</strong> ${c.industries}</div>
-      <p class="cite-line">Source: ${c.source} · County Statistical Profile.</p>
+      <div class="mini-scorecard">
+        <div class="mini-stat"><div class="mini-stat-k">Population</div><div class="mini-stat-v tnum">${c.population.toLocaleString('en-US')}</div></div>
+        <div class="mini-stat"><div class="mini-stat-k">Gross Wage</div><div class="mini-stat-v tnum">€${c.wageEur.toLocaleString('en-US')}</div></div>
+        <div class="mini-stat"><div class="mini-stat-k">Unemployment</div><div class="mini-stat-v tnum">${c.unempPct.toFixed(1)}%</div></div>
+        <div class="mini-stat"><div class="mini-stat-k">GDP (EE=100)</div><div class="mini-stat-v tnum">${c.gdpIndex}</div></div>
+      </div>
+      <p class="cite-line">Industries: ${c.industries} · Source: ${c.source}</p>
     `;
   }
 
@@ -185,13 +146,13 @@ export function renderView(container, routeCtx) {
     if (metricBtn) {
       activeMetric = metricBtn.dataset.metric;
       for (const b of container.querySelectorAll('[data-metric]')) b.classList.toggle('is-active', b === metricBtn);
-      renderAtlas();
+      renderMap();
       return;
     }
-    const tile = ev.target.closest('[data-county]');
-    if (tile) {
-      selectedId = tile.dataset.county;
-      renderAtlas();
+    const countyEl = ev.target.closest('[data-county]');
+    if (countyEl) {
+      selectedId = countyEl.dataset.county;
+      renderMap();
       renderScorecard();
       renderTable();
       return;
@@ -199,7 +160,7 @@ export function renderView(container, routeCtx) {
     const row = ev.target.closest('[data-row-county]');
     if (row) {
       selectedId = row.dataset.rowCounty;
-      renderAtlas();
+      renderMap();
       renderScorecard();
       renderTable();
       return;
@@ -219,7 +180,7 @@ export function renderView(container, routeCtx) {
     exportRowsAsCsv('estonia-15-counties-2025.csv', headers, rows);
   });
 
-  renderAtlas();
+  renderMap();
   renderScorecard();
   renderTable();
 }

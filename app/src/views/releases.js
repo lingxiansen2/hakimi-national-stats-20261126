@@ -6,10 +6,10 @@ export function renderView(container) {
   const domains = ['All', 'Economy', 'Prices', 'Labour', 'Energy', 'Public Finance', 'Demographics'];
 
   container.innerHTML = `
-    <div class="section-intro">
-      <div>
+    <div class="slim-strip">
+      <div class="slim-strip-left">
         <h1>Statistical Release Calendar &amp; Indicator Catalog</h1>
-        <p>Search published bulletins, upcoming scheduled releases, and core national indicator definitions.</p>
+        <span class="slim-strip-meta">Published bulletins, scheduled releases &amp; standardized series codes</span>
       </div>
     </div>
 
@@ -60,7 +60,7 @@ export function renderView(container) {
                 <td class="tnum">${r.date}</td>
                 <td><span class="badge">${r.code}</span></td>
                 <td>${r.domain}</td>
-                <td><strong>${r.title}</strong><div style="font-size:0.78rem;color:var(--muted);white-space:normal;">${r.detail}</div></td>
+                <td><strong>${r.title}</strong><div style="font-size:0.75rem;color:var(--muted);white-space:normal;">${r.detail}</div></td>
                 <td><span class="badge ${r.status === 'Published' ? 'badge-spruce' : 'badge-amber'}">${r.status}</span></td>
                 <td>${r.source}</td>
               </tr>`,

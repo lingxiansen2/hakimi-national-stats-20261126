@@ -10,10 +10,10 @@ const BROAD_COHORTS = [
 
 export function renderView(container) {
   container.innerHTML = `
-    <div class="section-intro">
-      <div>
+    <div class="slim-strip">
+      <div class="slim-strip-left">
         <h1>Demographics &amp; Population Structure</h1>
-        <p>1 January 2025 resident register totals (1,373,101), five-year age pyramid, and vital balance.</p>
+        <span class="slim-strip-meta">1 Jan 2025 Register: 1,373,101 residents · Five-year age pyramid &amp; vital balance</span>
       </div>
       <button id="btn-export-demo" class="btn btn-primary" type="button">Download Pyramid CSV</button>
     </div>
@@ -23,7 +23,7 @@ export function renderView(container) {
         <div class="panel-head">
           <div>
             <h2 id="pyramid-title" class="panel-title">Estonia Population Pyramid (1 Jan 2025)</h2>
-            <p class="panel-sub">Five-year age cohorts by sex — Male 655,280 (47.7%) vs. Female 717,821 (52.3%)</p>
+            <p class="panel-sub">Male 655,280 (47.7%) vs. Female 717,821 (52.3%)</p>
           </div>
           <span class="badge badge-spruce">Census &amp; Register 2025</span>
         </div>
@@ -35,7 +35,7 @@ export function renderView(container) {
         <div class="panel-head">
           <div>
             <h2 id="demo-kpi-title" class="panel-title">Vital &amp; Longevity Indicators</h2>
-            <p class="panel-sub">Registered births, deaths, migration &amp; dependency</p>
+            <p class="panel-sub">Births, deaths, migration &amp; dependency</p>
           </div>
         </div>
         <div class="scorecard-dl">
@@ -44,8 +44,8 @@ export function renderView(container) {
             <div class="scorecard-item">
               <dt>${k.label}</dt>
               <dd class="tnum">${k.value}</dd>
-              <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${k.detail}</div>
-              <div style="font-size:0.67rem;color:var(--spruce-dark);margin-top:3px;font-family:var(--mono);">${k.source}</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${k.detail}</div>
+              <div style="font-size:0.64rem;color:var(--spruce-dark);margin-top:2px;font-family:var(--mono);">${k.source}</div>
             </div>`,
           ).join('')}
         </div>
