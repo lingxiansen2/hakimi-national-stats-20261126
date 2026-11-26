@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordic Ledger — Republic of Estonia National Statistics</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header id="site-header" class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#overview" aria-label="Nordic Ledger Home">
+      <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="31" height="31" rx="6" fill="#13222F" stroke="#146B5C" stroke-width="1.5"/>
+        <rect x="7" y="18" width="4" height="9" rx="1" fill="#E5F2EF"/>
+        <rect x="13" y="13" width="4" height="14" rx="1" fill="#146B5C"/>
+        <rect x="19" y="9" width="4" height="18" rx="1" fill="#E5F2EF"/>
+        <rect x="25" y="15" width="3.5" height="12" rx="1" fill="#C97A16"/>
+        <path d="M6 7.5 H28" stroke="#C97A16" stroke-width="1.2" stroke-dasharray="2 2"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">Nordic Ledger</span>
+        <span class="brand-sub">Republic of Estonia · National Statistical Almanac</span>
+      </div>
+    </a>
+    <div class="header-meta">
+      <span class="edition-pill">2025 Release · Cited Official Series</span>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+  <nav id="primary-nav" class="primary-nav" aria-label="Statistical domains">
+    <div class="container nav-inner">
+      <a href="#overview" data-route="overview">Overview</a>
+      <a href="#economy" data-route="economy">Economy &amp; CPI</a>
+      <a href="#demographics" data-route="demographics">Demographics</a>
+      <a href="#regions" data-route="regions">15 Counties</a>
+      <a href="#releases" data-route="releases">Release Calendar</a>
+      <a href="#methodology" data-route="methodology">Methodology</a>
+    </div>
+  </nav>
+</header>
+<div class="container page-shell">
+  <section id="headline-strip" class="headline-strip" aria-label="National headline indicators"></section>
+  <main id="view-root" class="view-root" tabindex="-1">
+    <div class="loading-state">Loading statistical bulletin…</div>
+  </main>
+</div>
+<footer id="site-footer" class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>Nordic Ledger</strong> · Civic Statistical Observatory for Estonia (2016–2025)</p>
+    <p class="footer-note">Every indicator cites its official institution &amp; reference year · 100% offline static archive</p>
+  </div>
+</footer>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
