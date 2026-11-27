@@ -15,6 +15,7 @@ export function renderView(container, routeCtx) {
   let selectedId = COUNTIES.some((c) => c.id === routeCtx?.param) ? routeCtx.param : 'harju';
   let sortCol = 'population';
   let sortDir = -1;
+  let showTable = false;
 
   container.innerHTML = `
     <div class="slim-strip">
@@ -29,6 +30,7 @@ export function renderView(container, routeCtx) {
           <button class="seg-btn" data-metric="unempPct" type="button">Unemp. %</button>
           <button class="seg-btn" data-metric="gdpIndex" type="button">GDP Idx</button>
         </div>
+        <button id="btn-toggle-county-table" class="btn" type="button">15-County Table ↓</button>
         <button id="btn-export-counties" class="btn btn-primary" type="button">CSV</button>
       </div>
     </div>
@@ -55,7 +57,7 @@ export function renderView(container, routeCtx) {
           <a class="badge badge-amber" href="#demographics">Full Cohorts →</a>
         </div>
         <div id="regions-pyramid-box" class="chart-wrap"></div>
-        <div class="mini-scorecard" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <div class="mini-scorecard" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;">
           <div class="mini-stat"><div class="mini-stat-k">Life Expectancy</div><div class="mini-stat-v tnum">79.0 yrs</div></div>
           <div class="mini-stat"><div class="mini-stat-k">Net Migration</div><div class="mini-stat-v tnum">+4,474</div></div>
           <div class="mini-stat"><div class="mini-stat-k">Fertility (TFR)</div><div class="mini-stat-v tnum">1.31</div></div>
@@ -64,7 +66,7 @@ export function renderView(container, routeCtx) {
       </section>
     </div>
 
-    <section class="panel" aria-labelledby="counties-table-title">
+    <section id="counties-table-panel" class="panel" aria-labelledby="counties-table-title" hidden>
       <div class="panel-head">
         <div>
           <h2 id="counties-table-title" class="panel-title">Regional Comparison Table (All 15 Counties)</h2>
@@ -109,7 +111,7 @@ export function renderView(container, routeCtx) {
     const sharePct = ((c.population / 1373101) * 100).toFixed(1);
     scorecardEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;">
-        <strong id="scorecard-title" style="font-family:var(--serif);font-size:0.98rem;">${c.name} County (${c.code}) · Seat: ${c.seat}</strong>
+        <strong id="scorecard-title" style="font-family:var(--serif);font-size:0.96rem;">${c.name} County (${c.code}) · Seat: ${c.seat}</strong>
         <span class="badge badge-amber">${sharePct}% of Estonia</span>
       </div>
       <div class="mini-scorecard">
@@ -172,6 +174,14 @@ export function renderView(container, routeCtx) {
       sortCol = col;
       renderTable();
     }
+  });
+
+  container.querySelector('#btn-toggle-county-table').addEventListener('click', (ev) => {
+    showTable = !showTable;
+    const tblPanel = container.querySelector('#counties-table-panel');
+    tblPanel.hidden = !showTable;
+    ev.currentTarget.textContent = showTable ? 'Hide Table ↑' : '15-County Table ↓';
+    if (showTable) tblPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   container.querySelector('#btn-export-counties').addEventListener('click', () => {

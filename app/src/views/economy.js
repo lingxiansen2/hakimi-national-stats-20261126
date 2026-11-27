@@ -6,6 +6,7 @@ import { exportObjectAsJson, exportRowsAsCsv } from '../tools/exportCsv.js';
 export function renderView(container) {
   let sortCol = 'year';
   let sortDir = -1;
+  let showAll = false;
 
   const yearsOpts = MACRO_ANNUAL.map((r) => `<option value="${r.year}">${r.year} (CPI ${r.cpiIndex.toFixed(1)})</option>`).join('');
 
@@ -31,18 +32,9 @@ export function renderView(container) {
           <span class="badge badge-amber">Live Tool</span>
         </div>
         <div class="calc-form">
-          <div class="field">
-            <label for="calc-amount">Amount (EUR)</label>
-            <input id="calc-amount" type="number" min="0" step="10" value="1000">
-          </div>
-          <div class="field">
-            <label for="calc-from">Base Year</label>
-            <select id="calc-from">${yearsOpts}</select>
-          </div>
-          <div class="field">
-            <label for="calc-to">Target Year</label>
-            <select id="calc-to">${yearsOpts}</select>
-          </div>
+          <div class="field"><label for="calc-amount">Amount (EUR)</label><input id="calc-amount" type="number" min="0" step="10" value="1000"></div>
+          <div class="field"><label for="calc-from">Base Year</label><select id="calc-from">${yearsOpts}</select></div>
+          <div class="field"><label for="calc-to">Target Year</label><select id="calc-to">${yearsOpts}</select></div>
         </div>
         <div id="calc-output" class="calc-result"></div>
         <p class="cite-line">Source: Statistics Estonia / Eurostat HICP (2016–2025).</p>
@@ -64,16 +56,17 @@ export function renderView(container) {
     <section class="panel" aria-labelledby="macro-table-title">
       <div class="panel-head">
         <div>
-          <h2 id="macro-table-title" class="panel-title">Macroeconomic Time Series (2016–2025)</h2>
+          <h2 id="macro-table-title" class="panel-title">Macroeconomic Time Series (<span id="macro-span-lbl">2019–2025</span>)</h2>
           <p class="panel-sub">Click any column header to sort · Tabular figures with institutional source</p>
         </div>
+        <button id="btn-toggle-years" class="btn" type="button">Show all 10 years (2016–2025)</button>
       </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
               <th><button class="sort-btn" data-col="year">Year ↕</button></th>
-              <th class="num"><button class="sort-btn" data-col="gdpB">Nominal GDP (€B) ↕</button></th>
+              <th class="num"><button class="sort-btn" data-col="gdpB">Nominal GDP ↕</button></th>
               <th class="num"><button class="sort-btn" data-col="gdpGrowth">Real GDP % ↕</button></th>
               <th class="num"><button class="sort-btn" data-col="cpiPct">CPI % ↕</button></th>
               <th class="num"><button class="sort-btn" data-col="cpiIndex">CPI Idx ↕</button></th>
@@ -94,6 +87,8 @@ export function renderView(container) {
   const fromEl = container.querySelector('#calc-from');
   const toEl = container.querySelector('#calc-to');
   const outputEl = container.querySelector('#calc-output');
+  const toggleBtn = container.querySelector('#btn-toggle-years');
+  const spanLbl = container.querySelector('#macro-span-lbl');
   fromEl.value = '2020';
   toEl.value = '2025';
 
@@ -102,18 +97,9 @@ export function renderView(container) {
     if (!res) return;
     const sign = res.cumulativePct >= 0 ? '+' : '';
     outputEl.innerHTML = `
-      <div>
-        <div class="calc-stat-label">${res.toYear} Equivalent</div>
-        <div class="calc-stat-val tnum">€${res.equivalentEur.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-      </div>
-      <div>
-        <div class="calc-stat-label">Cumulative Change</div>
-        <div class="calc-stat-val tnum">${sign}${res.cumulativePct.toFixed(1)}%</div>
-      </div>
-      <div>
-        <div class="calc-stat-label">Annualized Rate</div>
-        <div class="calc-stat-val tnum">${res.annualizedPct >= 0 ? '+' : ''}${res.annualizedPct.toFixed(2)}%/yr</div>
-      </div>
+      <div><div class="calc-stat-label">${res.toYear} Equivalent</div><div class="calc-stat-val tnum">€${res.equivalentEur.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div></div>
+      <div><div class="calc-stat-label">Cumulative Change</div><div class="calc-stat-val tnum">${sign}${res.cumulativePct.toFixed(1)}%</div></div>
+      <div><div class="calc-stat-label">Annualized Rate</div><div class="calc-stat-val tnum">${res.annualizedPct >= 0 ? '+' : ''}${res.annualizedPct.toFixed(2)}%/yr</div></div>
     `;
   }
 
@@ -135,7 +121,10 @@ export function renderView(container) {
   const tbody = container.querySelector('#macro-tbody');
   function renderTable() {
     const sorted = [...MACRO_ANNUAL].sort((a, b) => (a[sortCol] - b[sortCol]) * sortDir);
-    tbody.innerHTML = sorted
+    const rows = showAll ? sorted : sorted.slice(0, 7);
+    spanLbl.textContent = showAll ? '2016–2025' : '2019–2025';
+    toggleBtn.textContent = showAll ? 'Show latest 7 years' : 'Show all 10 years (2016–2025)';
+    tbody.innerHTML = rows
       .map(
         (r) => `
       <tr>
@@ -153,6 +142,11 @@ export function renderView(container) {
       )
       .join('');
   }
+
+  toggleBtn.addEventListener('click', () => {
+    showAll = !showAll;
+    renderTable();
+  });
 
   container.addEventListener('click', (ev) => {
     const sortBtn = ev.target.closest('.sort-btn');
