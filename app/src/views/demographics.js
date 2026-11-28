@@ -1,6 +1,7 @@
-import { AGE_PYRAMID, DEMOGRAPHIC_KPI } from '../data/datasets.js';
+import { AGE_PYRAMID, AGE_PYRAMID_2000, DEMOGRAPHIC_KPI } from '../data/datasets.js';
 import { renderPopulationPyramid } from '../charts/svgCharts.js';
 import { exportRowsAsCsv } from '../tools/exportCsv.js';
+import { ensureSubviewStyles } from '../tools/subviewStyles.js';
 
 const BROAD_COHORTS = [
   { group: 'Youth (0–14 years)', male: 107400, female: 102050, total: 209450, share: '15.3%', note: '2025 pre-school & basic school cohorts' },
@@ -9,43 +10,48 @@ const BROAD_COHORTS = [
 ];
 
 export function renderView(container) {
+  ensureSubviewStyles();
+  let show2000 = true;
+
   container.innerHTML = `
     <div class="slim-strip">
       <div class="slim-strip-left">
         <h1>Demographics &amp; Population Structure</h1>
-        <span class="slim-strip-meta">1 Jan 2025 Register: 1,373,101 residents · Five-year age pyramid &amp; vital balance</span>
+        <span class="slim-strip-meta">1 Jan 2025 Register: 1,373,101 residents · 2000 Census comparison &amp; PISA 2022</span>
       </div>
-      <button id="btn-export-demo" class="btn btn-primary" type="button">Download Pyramid CSV</button>
+      <div style="display:flex;gap:6px;">
+        <button id="btn-demo-2000" class="btn btn-primary" type="button">2000 Overlay</button>
+        <button id="btn-export-demo" class="btn" type="button">Download Pyramid CSV</button>
+      </div>
     </div>
 
     <div class="grid-main">
       <section class="panel" aria-labelledby="pyramid-title">
         <div class="panel-head">
           <div>
-            <h2 id="pyramid-title" class="panel-title">Estonia Population Pyramid (1 Jan 2025)</h2>
+            <h2 id="pyramid-title" class="panel-title">Estonia Population Pyramid (2025 vs. 2000 Census Dashed)</h2>
             <p class="panel-sub">Male 655,280 (47.7%) vs. Female 717,821 (52.3%)</p>
           </div>
           <span class="badge badge-spruce">Census &amp; Register 2025</span>
         </div>
         <div id="pyramid-box" class="chart-wrap"></div>
-        <p class="cite-line">Source: Statistics Estonia Demographic Yearbook &amp; Population Register, Jan 2025.</p>
+        <p class="cite-line">Source: Statistics Estonia Demographic Yearbook (2025) &amp; 2000 Population Census.</p>
       </section>
 
       <aside class="panel" aria-labelledby="demo-kpi-title">
         <div class="panel-head">
           <div>
-            <h2 id="demo-kpi-title" class="panel-title">Vital &amp; Longevity Indicators</h2>
-            <p class="panel-sub">Births, deaths, migration &amp; dependency</p>
+            <h2 id="demo-kpi-title" class="panel-title">Vital, Longevity &amp; Education Indicators</h2>
+            <p class="panel-sub">Births, deaths, dependency &amp; OECD PISA 2022</p>
           </div>
         </div>
         <div class="scorecard-dl">
           ${DEMOGRAPHIC_KPI.map(
-            (k) => `
-            <div class="scorecard-item">
+            (k) => `<div class="scorecard-item">
               <dt>${k.label}</dt>
               <dd class="tnum">${k.value}</dd>
-              <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${k.detail}</div>
-              <div style="font-size:0.64rem;color:var(--spruce-dark);margin-top:2px;font-family:var(--mono);">${k.source}</div>
+              <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">${k.detail}</div>
+              <div style="font-size:0.62rem;color:var(--spruce-dark);margin-top:2px;font-family:var(--mono);">${k.source}</div>
             </div>`,
           ).join('')}
         </div>
@@ -62,19 +68,11 @@ export function renderView(container) {
       <div class="table-wrap">
         <table class="data-table">
           <thead>
-            <tr>
-              <th>Age Cohort</th>
-              <th class="num">Male</th>
-              <th class="num">Female</th>
-              <th class="num">Total Residents</th>
-              <th class="num">Share (%)</th>
-              <th>Demographic Note</th>
-            </tr>
+            <tr><th>Age Cohort</th><th class="num">Male</th><th class="num">Female</th><th class="num">Total Residents</th><th class="num">Share (%)</th><th>Demographic Note</th></tr>
           </thead>
           <tbody>
             ${BROAD_COHORTS.map(
-              (c) => `
-              <tr>
+              (c) => `<tr>
                 <td><strong>${c.group}</strong></td>
                 <td class="num">${c.male.toLocaleString('en-US')}</td>
                 <td class="num">${c.female.toLocaleString('en-US')}</td>
@@ -97,11 +95,19 @@ export function renderView(container) {
     </section>
   `;
 
-  container.querySelector('#pyramid-box').innerHTML = renderPopulationPyramid(AGE_PYRAMID);
+  const box = container.querySelector('#pyramid-box');
+  const toggleBtn = container.querySelector('#btn-demo-2000');
+  const draw = () => {
+    toggleBtn.classList.toggle('btn-primary', show2000);
+    box.innerHTML = renderPopulationPyramid(AGE_PYRAMID, { overlay2000: show2000 ? AGE_PYRAMID_2000 : null });
+  };
+  toggleBtn.addEventListener('click', () => {
+    show2000 = !show2000;
+    draw();
+  });
+  draw();
 
   container.querySelector('#btn-export-demo').addEventListener('click', () => {
-    const headers = ['Age_Group', 'Male', 'Female', 'Total', 'Source'];
-    const rows = AGE_PYRAMID.map((b) => [b.group, b.male, b.female, b.male + b.female, 'Statistics Estonia 2025']);
-    exportRowsAsCsv('estonia-population-pyramid-2025.csv', headers, rows);
+    exportRowsAsCsv('estonia-population-pyramid-2025.csv', ['Age_Group', 'Male_2025', 'Female_2025', 'Total_2025', 'Source'], AGE_PYRAMID.map((b) => [b.group, b.male, b.female, b.male + b.female, 'Statistics Estonia 2025']));
   });
 }

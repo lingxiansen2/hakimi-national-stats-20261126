@@ -1,3 +1,5 @@
+import { ensureSubviewStyles } from './subviewStyles.js';
+
 let datasetPromise = null;
 
 function esc(s) {
@@ -5,6 +7,7 @@ function esc(s) {
 }
 
 export async function runGlobalSearch(input, box) {
+  ensureSubviewStyles();
   const q = input.value.trim().toLowerCase();
   if (!q) {
     box.hidden = true;

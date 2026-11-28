@@ -1,4 +1,7 @@
+import { ensureSubviewStyles } from '../tools/subviewStyles.js';
+
 export function renderView(container) {
+  ensureSubviewStyles();
   container.innerHTML = `
     <div class="slim-strip">
       <div class="slim-strip-left">

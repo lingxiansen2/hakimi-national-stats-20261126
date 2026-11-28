@@ -1,6 +1,8 @@
 import { INDICATORS_CATALOG, RELEASES } from '../data/datasets.js';
+import { ensureSubviewStyles } from '../tools/subviewStyles.js';
 
 export function renderView(container) {
+  ensureSubviewStyles();
   let query = '';
   let domain = 'All';
   const domains = ['All', 'Economy', 'Prices', 'Labour', 'Energy', 'Public Finance', 'Demographics'];

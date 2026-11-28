@@ -11,6 +11,19 @@ export const MACRO_ANNUAL = [
   { year: 2025, gdpB: 41.2, gdpGrowth: 1.6, cpiPct: 4.1, cpiIndex: 160.2, avgWage: 2072, realWagePct: 0.5, unempPct: 7.1, debtPct: 24.4, source: 'Statistics Estonia / IMF WEO, 2025 Est.' },
 ];
 
+export const EU27_ANNUAL = [
+  { year: 2016, gdpGrowth: 2.1, cpiPct: 0.2 },
+  { year: 2017, gdpGrowth: 2.8, cpiPct: 1.7 },
+  { year: 2018, gdpGrowth: 2.1, cpiPct: 1.9 },
+  { year: 2019, gdpGrowth: 1.8, cpiPct: 1.5 },
+  { year: 2020, gdpGrowth: -5.6, cpiPct: 0.7 },
+  { year: 2021, gdpGrowth: 5.4, cpiPct: 2.9 },
+  { year: 2022, gdpGrowth: 3.4, cpiPct: 9.2 },
+  { year: 2023, gdpGrowth: 0.5, cpiPct: 6.4 },
+  { year: 2024, gdpGrowth: 1.1, cpiPct: 2.6 },
+  { year: 2025, gdpGrowth: 1.5, cpiPct: 2.5 },
+];
+
 export const MACRO_QUARTERLY = [
   { label: '23 Q1', gdpGrowth: -3.2, cpiPct: 16.4, realWagePct: -2.8, source: 'Statistics Estonia, 2023' },
   { label: '23 Q2', gdpGrowth: -3.1, cpiPct: 11.2, realWagePct: -1.1, source: 'Statistics Estonia, 2023' },
@@ -57,13 +70,35 @@ export const AGE_PYRAMID = [
   { group: '0–4', male: 31200, female: 29650 },
 ];
 
+// Year 2000 Census / UN WPP cohort distribution (Total 1,370,052; Median age 38.0; 65+ ~15.0%)
+export const AGE_PYRAMID_2000 = [
+  { group: '85+', male: 3400, female: 11800 },
+  { group: '80–84', male: 6100, female: 17900 },
+  { group: '75–79', male: 12200, female: 29400 },
+  { group: '70–74', male: 21500, female: 39600 },
+  { group: '65–69', male: 25400, female: 38200 },
+  { group: '60–64', male: 32900, female: 45100 },
+  { group: '55–59', male: 34100, female: 42400 },
+  { group: '50–54', male: 41500, female: 43200 },
+  { group: '45–49', male: 44800, female: 46700 },
+  { group: '40–44', male: 47200, female: 44600 },
+  { group: '35–39', male: 49500, female: 46200 },
+  { group: '30–34', male: 53200, female: 47600 },
+  { group: '25–29', male: 40100, female: 38588 },
+  { group: '20–24', male: 32100, female: 30685 },
+  { group: '15–19', male: 32600, female: 31013 },
+  { group: '10–14', male: 38800, female: 36874 },
+  { group: '5–9', male: 37000, female: 35135 },
+  { group: '0–4', male: 36300, female: 34478 },
+];
+
 export const DEMOGRAPHIC_KPI = [
   { label: 'Total Population (Jan 2025)', value: '1,373,101', detail: '655,280 Male · 717,821 Female', source: 'Statistics Estonia Population Register, 2025' },
-  { label: 'Median Age', value: '42.4 yrs', detail: 'Male 39.2 yrs · Female 45.7 yrs', source: 'Eurostat / Statistics Estonia, 2025' },
-  { label: 'Old-Age Dependency (65+ / 15–64)', value: '32.6%', detail: '20.6% of population aged 65+', source: 'Statistics Estonia Demographic Yearbook, 2025' },
-  { label: 'Life Expectancy at Birth', value: '79.0 yrs', detail: 'Male 74.5 yrs · Female 83.2 yrs', source: 'Statistics Estonia Vital Stats, 2024' },
+  { label: 'Median Age', value: '42.4 yrs', detail: 'Up from 38.0 yrs in 2000 Census', source: 'Eurostat / Statistics Estonia, 2025' },
+  { label: 'Old-Age Dependency (65+ / 15–64)', value: '32.6%', detail: '20.4% aged 65+ (vs 15.0% in 2000)', source: 'Statistics Estonia Demographic Yearbook, 2025' },
+  { label: 'Life Expectancy at Birth', value: '79.0 yrs', detail: '74.5 yrs Male · 83.2 yrs Female', source: 'Statistics Estonia Vital Stats, 2024' },
   { label: 'Total Fertility Rate', value: '1.31', detail: '9,690 live births vs 15,750 deaths (2024)', source: 'Statistics Estonia Vital Stats, 2024' },
-  { label: 'Net External Migration', value: '+4,474', detail: 'Positive net migration offset natural decline', source: 'Statistics Estonia Migration Ledger, 2024' },
+  { label: 'OECD PISA 2022 (#1 in EU)', value: '510 / 526', detail: '510 Math · 511 Reading · 526 Science', source: 'OECD PISA 2022 Estonia Report' },
 ];
 
 export const COUNTIES = [
@@ -86,10 +121,10 @@ export const COUNTIES = [
 
 export const RELEASES = [
   { date: '2025-11-14', code: 'NA-Q3-25', domain: 'Economy', title: 'Flash GDP Estimate Q3 2025 (+1.9% YoY)', detail: 'Information & communication services and net exports led the fourth consecutive quarterly expansion.', source: 'Statistics Estonia, 2025', status: 'Published' },
-  { date: '2025-11-07', code: 'CPI-10-25', domain: 'Prices', title: 'Consumer Price Index, October 2025 (4.1% YoY)', detail: 'Food & non-alcoholic beverages (+5.2%) and housing utilities (+3.8%) drove annual headline inflation.', source: 'Statistics Estonia, 2025', status: 'Published' },
+  { date: '2025-11-07', code: 'CPI-10-25', domain: 'Prices', title: 'Consumer Price Index, October 2025 (4.1% YoY)', detail: 'Food & non-alcoholic beverages (+6.9% annual avg) and motor tax offset lower retail fuel (-6.7%).', source: 'Statistics Estonia, 2025', status: 'Published' },
   { date: '2025-10-29', code: 'WGS-Q3-25', domain: 'Labour', title: 'Average Monthly Gross Wages Q3 2025 (€2,072)', detail: 'Nominal pay grew 4.6% year-on-year; ICT sector topped €3,540 monthly average.', source: 'Statistics Estonia, 2025', status: 'Published' },
   { date: '2025-10-15', code: 'NRG-24-FIN', domain: 'Energy', title: 'Renewable Electricity Share Reaches 38.4%', detail: 'Wind and solar capacity additions lifted clean generation share by 6.1 pp over 2023.', source: 'Elering / Environment Agency, 2025', status: 'Published' },
-  { date: '2025-09-30', code: 'GOV-DEB-25', domain: 'Public Finance', title: 'General Government Debt & Deficit Notification', detail: 'Gross public debt held at 23.6% of GDP (2024 verified), remaining lowest in the European Union.', source: 'Eurostat / Ministry of Finance, 2025', status: 'Published' },
+  { date: '2025-09-30', code: 'GOV-DEB-25', domain: 'Public Finance', title: 'General Government Debt & Deficit Notification', detail: 'Gross public debt held at 24.4% est. (23.6% in 2024), remaining lowest in the European Union.', source: 'Eurostat / Ministry of Finance, 2025', status: 'Published' },
   { date: '2025-12-05', code: 'LFS-Q3-25', domain: 'Labour', title: 'Estonian Labour Force Survey Q3 Final', detail: 'Scheduled quarterly unemployment and employment rate breakdown by county and age group.', source: 'Statistics Estonia, 2025', status: 'Upcoming' },
   { date: '2025-12-18', code: 'POP-REV-26', domain: 'Demographics', title: 'Preliminary Population Estimate 1 Jan 2026', detail: 'Annual population register reconciliation with vital events and external migration.', source: 'Statistics Estonia, 2025', status: 'Upcoming' },
 ];
@@ -101,8 +136,8 @@ export const INDICATORS_CATALOG = [
   { code: 'EE-CPI-01', name: 'Consumer Price Index (2015 = 100)', value: '160.2', unit: 'Index', year: '2025 Avg.', freq: 'Monthly', source: 'Statistics Estonia / Eurostat HICP' },
   { code: 'EE-LAB-01', name: 'Average Monthly Gross Wage', value: '€2,072', unit: 'EUR / Month', year: '2025 Q1–Q3', freq: 'Quarterly', source: 'Statistics Estonia Wage Survey' },
   { code: 'EE-LAB-02', name: 'ILO Unemployment Rate (15–74)', value: '7.1%', unit: '% Labour Force', year: '2025', freq: 'Quarterly', source: 'Estonian Labour Force Survey' },
-  { code: 'EE-DIG-01', name: 'ICT Sector Share of Gross Value Added', value: '10.8%', unit: '% of GVA', year: '2024', freq: 'Annual', source: 'Statistics Estonia National Accounts' },
-  { code: 'EE-DIG-02', name: 'Public Services Available Digitally', value: '99.0%', unit: '% Services', year: '2025', freq: 'Annual', source: 'RIA / e-Estonia Digital Report' },
+  { code: 'EE-TRD-01', name: 'Goods & Services Exports (Total)', value: '€29.9B', unit: 'EUR Billions', year: '2024', freq: 'Annual', source: 'Statistics Estonia / Eesti Pank' },
+  { code: 'EE-EDU-01', name: 'OECD PISA 2022 Science / Math', value: '526 / 510', unit: 'Score Points', year: '2022', freq: 'Triennial', source: 'OECD PISA Estonia Report' },
   { code: 'EE-NRG-01', name: 'Renewable Share of Electricity Output', value: '38.4%', unit: '% Generation', year: '2024', freq: 'Annual', source: 'Elering / Estonian Environment Agency' },
-  { code: 'EE-FIS-01', name: 'General Government Gross Debt', value: '23.6%', unit: '% of GDP', year: '2024', freq: 'Annual', source: 'Eurostat / Ministry of Finance' },
+  { code: 'EE-FIS-01', name: 'General Government Gross Debt', value: '24.4%', unit: '% of GDP', year: '2025 Est.', freq: 'Annual', source: 'Eurostat EDP / Ministry of Finance' },
 ];
